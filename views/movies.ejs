@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="container">
+  
+
+  <div class="row">
+    <div class="col s12 m6">
+      <h3 class="center-align">Agregar Película</h3>
+      <form action="/movies" method="POST">
+        <div class="input-field"><input id="titulo" type="text" name="titulo" required><label for="titulo">Título</label></div>
+        <div class="input-field"><input id="director" type="text" name="director" required><label for="director">Director</label></div>
+        <div class="input-field"><input id="anio" type="number" name="anio" required><label for="anio">Año</label></div>
+        <div class="input-field"><input id="genero" type="text" name="genero" required><label for="genero">Género</label></div>
+        <div class="input-field"><input id="rating" type="number" name="rating" min="1" max="5" required><label for="rating">Rating (1-5)</label></div>
+        <button type="submit" class="waves-effect waves-light btn">Agregar Película</button>
+      </form>
+    </div>
+
+    <div class="col s12 m6">
+      <h3 class="center-align">Listado de Películas</h3>
+      <table class="striped highlight">
+        <thead>
+          <tr><th>Título</th><th>Director</th><th>Año</th><th>Rating</th></tr>
+        </thead>
+        <tbody>
+          <% movies.forEach(movie => { %>
+          <tr>
+            <td><%= movie.titulo %></td>
+            <td><%= movie.director %></td>
+            <td><%= movie.anio %></td>
+            <td><%= movie.rating %> ★</td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>

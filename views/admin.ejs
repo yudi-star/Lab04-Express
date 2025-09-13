@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+</head>
+<body class="container">
+
+
+  <h3 class="center-align">Mensajes recibidos</h3>
+  
+  <% if (messages.length === 0) { %>
+    <p>Aún no hay mensajes.</p>
+  <% } else { %>
+    <ul class="collection">
+      <% messages.forEach(m => { %>
+        <li class="collection-item">
+          <strong>De: <%= m.nombre %></strong> (<%= m.email %>)<br>
+          <em>"<%= m.mensaje %>"</em>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</body>
+</html>
